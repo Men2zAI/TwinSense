@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Centro de Mando Agrícola</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#5d3f3c",
+                        "tertiary-fixed-dim": "#e7bdb8",
+                        "outline-variant": "#3c4b35",
+                        "surface-bright": "#3a393a",
+                        "on-primary-fixed-variant": "#095300",
+                        "inverse-on-surface": "#313031",
+                        "secondary": "#bdf4ff",
+                        "secondary-fixed-dim": "#00daf3",
+                        "surface-container": "#201f20",
+                        "primary-container": "#39ff14",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#79ff5b",
+                        "surface-container-highest": "#353436",
+                        "surface-variant": "#353436",
+                        "background": "#131314",
+                        "tertiary": "#fff8f7",
+                        "on-background": "#e5e2e3",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#442927",
+                        "surface-container-lowest": "#0e0e0f",
+                        "on-secondary-fixed": "#001f24",
+                        "surface-container-low": "#1c1b1c",
+                        "on-primary-fixed": "#022100",
+                        "on-secondary": "#00363d",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#2c1513",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#00e3fd",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-container": "#00616d",
+                        "primary": "#efffe3",
+                        "outline": "#85967c",
+                        "inverse-surface": "#e5e2e3",
+                        "surface-dim": "#131314",
+                        "surface": "#131314",
+                        "on-surface": "#e5e2e3",
+                        "on-primary": "#053900",
+                        "on-tertiary-container": "#7a5955",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-surface-variant": "#baccb0",
+                        "tertiary-container": "#ffd3ce",
+                        "primary-fixed-dim": "#2ae500",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-tint": "#2ae500",
+                        "inverse-primary": "#106e00",
+                        "on-primary-container": "#107100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background text-on-background min-h-screen flex antialiased selection:bg-primary-container selection:text-black">
+    <nav
+        class="fixed left-0 top-0 h-full flex flex-col py-8 w-20 flex-col bg-surface-container border-r border-outline-variant z-50">
+        <div class="flex items-center justify-center mb-8 px-4">
+            <span class="material-symbols-outlined text-[32px] text-primary-container">grass</span>
+        </div>
+        <div class="flex flex-col items-center space-y-6 flex-1 w-full mt-4">
+            <a class="flex items-center justify-center w-full py-3 cursor-pointer active:scale-95 text-primary border-l-2 border-primary hover:bg-surface-container-high transition-colors"
+                href="#" title="Home">
+                <span class="material-symbols-outlined text-[28px]"
+                    style="font-variation-settings: 'FILL' 1;">home</span>
+            </a>
+            <a class="flex items-center justify-center w-full py-3 cursor-pointer active:scale-95 text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="#" title="Sensors">
+                <span class="material-symbols-outlined text-[28px]">sensors</span>
+            </a>
+            <a class="flex items-center justify-center w-full py-3 cursor-pointer active:scale-95 text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="#" title="Alerts">
+                <span class="material-symbols-outlined text-[28px]">notifications</span>
+            </a>
+            <a class="flex items-center justify-center w-full py-3 cursor-pointer active:scale-95 text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="#" title="Settings">
+                <span class="material-symbols-outlined text-[28px]">settings</span>
+            </a>
+        </div>
+        <div class="mt-auto flex justify-center w-full pt-4">
+            <img alt="User profile"
+                class="w-10 h-10 rounded-full border border-outline-variant cursor-pointer active:scale-95"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQQO3MlnsI6WDpBJCew1g1e3rVqExtGE4rNftpiWnm7_wiyp8JtiUvUVv2gvMqQWcxbZ2RV1sp89IaFCCYK-lFWpDpGHOCkMeoU-ijp2NV7EAue_RK7cOMTNKDCetvDarInML3AaqDRE2PI9w0S2lyCT1xnbVMbX01YwJpbCjyLjo0CMygW26GruSsiOXw4IP3sYJsVVfGAqXKK7DltfH-RODfK0tQWUhRac2LOY_-YGM9KIw4o4uY0OjDZng7KviXIzYdfCZJuI4" />
+        </div>
+    </nav>
+
+    <div class="flex-1 ml-20 flex flex-col min-h-screen">
+        <header
+            class="flex justify-between items-center h-16 w-full pl-8 pr-8 bg-background border-b border-outline-variant z-40 sticky top-0">
+            <div class="flex items-center">
+                <h1 class="font-headline-md text-headline-md font-extrabold text-on-surface tracking-tight">Centro de
+                    Mando Agrícola</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <button
+                    class="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out cursor-pointer">
+                    <span class="material-symbols-outlined text-[24px]">search</span>
+                </button>
+                <div class="flex space-x-4 border-l border-outline-variant pl-6">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">help</span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors duration-200 ease-in-out cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 p-8 overflow-y-auto w-full max-w-container-max mx-auto">
+
+            <div id="ai-banner"
+                class="mb-6 bg-[#161618] border-l-4 border-primary-container p-5 rounded-r-xl flex items-center shadow-lg transition-colors duration-300">
+                <span class="material-symbols-outlined text-primary-container mr-4 text-[32px]">smart_toy</span>
+                <div>
+                    <h3 class="font-label-md text-on-surface-variant uppercase tracking-wider mb-1">Análisis Cognitivo
+                        Gemini</h3>
+                    <p id="val-ia" class="font-body-lg text-on-surface font-semibold">Conectando con la red neuronal...
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div
+                    class="bg-[#161618] border border-[#27272A] rounded-xl p-6 hover:bg-[#1F1F22] transition-colors duration-200 flex flex-col relative overflow-hidden group">
+                    <div
+                        class="absolute top-0 right-0 w-24 h-24 bg-secondary-container/10 blur-2xl rounded-full -mr-8 -mt-8">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Humedad
+                            del Suelo</h2>
+                        <span class="material-symbols-outlined text-secondary-container">water_drop</span>
+                    </div>
+                    <div class="flex items-baseline space-x-2 mt-auto">
+                        <span id="val-humedad" class="font-display-lg text-display-lg text-on-surface">--</span>
+                        <span class="font-body-md text-body-md text-on-surface-variant">%</span>
+                    </div>
+                    <div class="mt-4 w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+                        <div
+                            class="h-full bg-secondary-container w-[45%] rounded-full shadow-[0_0_10px_rgba(0,227,253,0.5)]">
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center text-secondary-container">
+                        <span class="material-symbols-outlined text-[16px] mr-1">arrow_upward</span>
+                        <span class="font-label-sm text-label-sm">2% vs h. anterior</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-[#161618] border border-[#27272A] rounded-xl p-6 hover:bg-[#1F1F22] transition-colors duration-200 flex flex-col relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-24 h-24 bg-primary-container/10 blur-2xl rounded-full -mr-8 -mt-8">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+                            Temperatura</h2>
+                        <span class="material-symbols-outlined text-primary-container">device_thermostat</span>
+                    </div>
+                    <div class="flex items-baseline space-x-2 mt-auto">
+                        <span id="val-temperatura" class="font-display-lg text-display-lg text-on-surface">--</span>
+                        <span class="font-headline-md text-headline-md text-on-surface-variant">°C</span>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between w-full">
+                        <div class="flex flex-col">
+                            <span class="font-label-sm text-label-sm text-on-surface-variant">MIN</span>
+                            <span class="font-body-md text-body-md text-on-surface">18°C</span>
+                        </div>
+                        <div class="flex flex-col text-right">
+                            <span class="font-label-sm text-label-sm text-on-surface-variant">MAX</span>
+                            <span class="font-body-md text-body-md text-on-surface">28°C</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center text-primary-container">
+                        <span class="material-symbols-outlined text-[16px] mr-1">check_circle</span>
+                        <span class="font-label-sm text-label-sm">Rango Óptimo</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-[#161618] border border-[#27272A] rounded-xl p-6 hover:bg-[#1F1F22] transition-colors duration-200 flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-4">
+                        <h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Nivel
+                            de Batería (Red)</h2>
+                        <span class="material-symbols-outlined text-secondary-container">battery_charging_80</span>
+                    </div>
+                    <div class="flex justify-center items-center py-4 relative">
+                        <div
+                            class="w-24 h-24 rounded-full border-[8px] border-[#1F2937] flex items-center justify-center relative">
+                            <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+                                <circle cx="50" cy="50" fill="none" r="46" stroke="transparent" stroke-width="8">
+                                </circle>
+                                <circle class="drop-shadow-[0_0_8px_rgba(0,227,253,0.6)]" cx="50" cy="50" fill="none"
+                                    r="46" stroke="#00e3fd" stroke-dasharray="289" stroke-dashoffset="57"
+                                    stroke-width="8"></circle>
+                            </svg>
+                            <span id="val-bateria"
+                                class="font-headline-md text-headline-md text-on-surface z-10">--%</span>
+                        </div>
+                    </div>
+                    <div class="mt-2 flex justify-between items-center px-2">
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Activos: 124/124</span>
+                        <span
+                            class="bg-primary-container/10 text-primary-container px-2 py-1 rounded font-label-sm text-label-sm flex items-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary-container mr-1.5 animate-pulse"></span>
+                            Sistema OK
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-[#161618] border border-[#27272A] rounded-xl p-6 flex flex-col h-[400px]">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-on-surface">Histórico de Humedad</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Últimas 24 horas - Sector Norte
+                            </p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button
+                                class="px-3 py-1 bg-[#27272A] text-on-surface font-label-md text-label-md rounded border border-outline-variant hover:bg-surface-bright transition-colors">1D</button>
+                            <button
+                                class="px-3 py-1 bg-transparent text-on-surface-variant font-label-md text-label-md rounded hover:text-on-surface transition-colors">1W</button>
+                            <button
+                                class="px-3 py-1 bg-transparent text-on-surface-variant font-label-md text-label-md rounded hover:text-on-surface transition-colors">1M</button>
+                        </div>
+                    </div>
+                    <div class="flex-1 relative w-full h-full border-b border-l border-[#1F2937] mt-2">
+                        <div
+                            class="absolute -left-8 h-full flex flex-col justify-between text-on-surface-variant font-label-sm text-label-sm py-2">
+                            <span>60%</span>
+                            <span>50%</span>
+                            <span>40%</span>
+                            <span>30%</span>
+                        </div>
+                        <div
+                            class="absolute -bottom-6 w-full flex justify-between text-on-surface-variant font-label-sm text-label-sm px-2">
+                            <span>00:00</span>
+                            <span>06:00</span>
+                            <span>12:00</span>
+                            <span>18:00</span>
+                            <span>Now</span>
+                        </div>
+                        <div class="absolute inset-0 flex flex-col justify-between">
+                            <div class="w-full h-px bg-[#1F2937]"></div>
+                            <div class="w-full h-px bg-[#1F2937]"></div>
+                            <div class="w-full h-px bg-[#1F2937]"></div>
+                            <div class="w-full h-px bg-[#1F2937]"></div>
+                        </div>
+                        <svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none"
+                            viewbox="0 0 100 100">
+                            <line opacity="0.6" stroke="#39ff14" stroke-dasharray="4" stroke-width="1" x1="0" x2="100"
+                                y1="50" y2="50"></line>
+                            <lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stop-color="#00e3fd" stop-opacity="0.3"></stop>
+                                <stop offset="100%" stop-color="#00e3fd" stop-opacity="0"></stop>
+                            </lineargradient>
+                            <path d="M0,70 Q10,60 20,65 T40,55 T60,40 T80,45 T100,30 L100,100 L0,100 Z"
+                                fill="url(#chartGradient)"></path>
+                            <path class="drop-shadow-[0_0_8px_rgba(0,227,253,0.5)]"
+                                d="M0,70 Q10,60 20,65 T40,55 T60,40 T80,45 T100,30" fill="none" stroke="#00e3fd"
+                                stroke-width="2"></path>
+                            <circle class="drop-shadow-[0_0_8px_rgba(0,227,253,0.8)]" cx="100" cy="30" fill="#131314"
+                                r="3" stroke="#00e3fd" stroke-width="2"></circle>
+                        </svg>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-[#161618] border border-[#27272A] rounded-xl overflow-hidden flex flex-col h-[400px] relative group">
+                    <div
+                        class="p-4 bg-[#161618]/90 backdrop-blur z-10 border-b border-[#27272A] flex justify-between items-center absolute top-0 w-full">
+                        <h2 class="font-label-md text-label-md text-on-surface font-semibold">Estado del Campo</h2>
+                        <span
+                            class="bg-primary-container text-black px-2 py-0.5 rounded font-label-sm text-label-sm font-bold uppercase">En
+                            vivo</span>
+                    </div>
+                    <div class="flex-1 w-full bg-[#1A1A1E] relative overflow-hidden mt-12">
+                        <div class="absolute inset-0 opacity-20"
+                            style="background-image: linear-gradient(#27272A 1px, transparent 1px), linear-gradient(90deg, #27272A 1px, transparent 1px); background-size: 20px 20px;">
+                        </div>
+                        <svg class="absolute inset-0 w-full h-full opacity-10" preserveaspectratio="none"
+                            viewbox="0 0 200 200">
+                            <path d="M-20,150 Q50,120 100,160 T220,130 L220,220 L-20,220 Z" fill="#39ff14"></path>
+                            <path d="M-20,50 Q80,80 150,40 T220,60 L220,-20 L-20,-20 Z" fill="#00e3fd"></path>
+                        </svg>
+                        <div class="absolute top-[30%] left-[25%] flex flex-col items-center group/pin cursor-pointer">
+                            <div
+                                class="w-4 h-4 bg-primary-container rounded-full shadow-[0_0_12px_rgba(57,255,20,0.8)] border-2 border-[#131314]">
+                            </div>
+                            <div
+                                class="mt-1 bg-[#131314] border border-[#27272A] text-on-surface font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover/pin:opacity-100 transition-opacity">
+                                S-01: OK</div>
+                        </div>
+                        <div class="absolute top-[60%] left-[45%] flex flex-col items-center group/pin cursor-pointer">
+                            <div
+                                class="w-4 h-4 bg-primary-container rounded-full shadow-[0_0_12px_rgba(57,255,20,0.8)] border-2 border-[#131314]">
+                            </div>
+                            <div
+                                class="mt-1 bg-[#131314] border border-[#27272A] text-on-surface font-label-sm text-label-sm px-2 py-1 rounded opacity-0 group-hover/pin:opacity-100 transition-opacity">
+                                S-02: OK</div>
+                        </div>
+                        <div
+                            class="absolute top-[40%] right-[30%] flex flex-col items-center group/pin cursor-pointer z-20">
+                            <div
+                                class="w-5 h-5 bg-[#FF3B30] rounded-full shadow-[0_0_15px_rgba(255,59,48,0.9)] border-2 border-[#131314] animate-pulse">
+                            </div>
+                            <div
+                                class="mt-1 bg-[#27272A] border border-[#FF3B30] text-white font-label-sm text-label-sm px-2 py-1 rounded shadow-[0_0_10px_rgba(255,59,48,0.2)]">
+                                S-03: Riego Requerido</div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 right-4 flex flex-col space-y-2 z-10">
+                        <button
+                            class="w-8 h-8 bg-[#161618] border border-[#27272A] rounded flex items-center justify-center text-on-surface hover:text-secondary-container hover:border-secondary-container transition-colors shadow-lg">
+                            <span class="material-symbols-outlined text-[18px]">add</span>
+                        </button>
+                        <button
+                            class="w-8 h-8 bg-[#161618] border border-[#27272A] rounded flex items-center justify-center text-on-surface hover:text-secondary-container hover:border-secondary-container transition-colors shadow-lg">
+                            <span class="material-symbols-outlined text-[18px]">remove</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function obtenerDatos() {
+            try {
+                // Llamamos a tu servidor FastAPI
+                const respuesta = await fetch('/api/dashboard');
+                const datos = await respuesta.json();
+
+                // 1. Actualizamos los sensores numéricos
+                document.getElementById('val-humedad').innerText = datos.sensores.humedad_suelo;
+                document.getElementById('val-temperatura').innerText = datos.sensores.temperatura;
+                document.getElementById('val-bateria').innerText = datos.sensores.bateria_sensor + '%';
+
+                // 2. Actualizamos el análisis de IA
+                const aiText = document.getElementById('val-ia');
+                const aiBanner = document.getElementById('ai-banner');
+                const aiIcon = aiBanner.querySelector('.material-symbols-outlined');
+
+                aiText.innerText = datos.analisis_ia;
+
+                // 3. Lógica de Alertas Visuales
+                if (datos.analisis_ia.includes("⚠️") || datos.analisis_ia.toLowerCase().includes("alerta") || datos.analisis_ia.toLowerCase().includes("crític")) {
+                    aiBanner.classList.remove('border-primary-container');
+                    aiBanner.classList.add('border-[#FF3B30]'); // Rojo
+                    aiIcon.classList.replace('text-primary-container', 'text-[#FF3B30]');
+                } else {
+                    aiBanner.classList.add('border-primary-container');
+                    aiBanner.classList.remove('border-[#FF3B30]');
+                    aiIcon.classList.replace('text-[#FF3B30]', 'text-primary-container'); // Verde
+                }
+
+            } catch (error) {
+                console.error("Error conectando con los sensores:", error);
+                document.getElementById('val-ia').innerText = "Fallo de conexión con el servidor Python.";
+            }
+        }
+
+        // Arrancamos el motor
+        obtenerDatos();
+        setInterval(obtenerDatos, 30000); // Se actualiza automáticamente cada 5 segundos
+    </script>
+</body>
+
+</html>
